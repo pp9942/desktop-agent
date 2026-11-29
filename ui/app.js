@@ -279,6 +279,7 @@ function endTool(ev) {
   if (!card) return;
   card.classList.remove("running");
   card.classList.add(ev.ok ? "ok" : "fail");
+  if ((ev.name || "").indexOf("mcp__") === 0) card.classList.add("mcp");
   if (!ev.ok) card.classList.add("open");
 
   const head = card.querySelector(".tool-head");
