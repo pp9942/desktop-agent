@@ -597,3 +597,20 @@ if (demo) {
   };
   kick();
 }
+
+/* ===== 萤火虫氛围层（纯展示，不影响任何逻辑） ===== */
+(function () {
+  var box = document.getElementById("ambience");
+  if (!box) return;
+  for (var i = 0; i < 14; i++) {
+    var f = document.createElement("i");
+    f.className = "fly";
+    f.style.left = (Math.random() * 96 + 2) + "vw";
+    f.style.top = (Math.random() * 85 + 8) + "vh";
+    f.style.setProperty("--d", (14 + Math.random() * 14) + "s");
+    f.style.setProperty("--dl", (-Math.random() * 20) + "s");
+    f.style.setProperty("--gl", (-Math.random() * 3) + "s");
+    f.style.setProperty("--s", (0.6 + Math.random() * 0.9).toFixed(2));
+    box.appendChild(f);
+  }
+})();
