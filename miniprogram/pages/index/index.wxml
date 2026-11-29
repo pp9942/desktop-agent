@@ -1,3 +1,6 @@
+<image class="bg" src="/assets/bg.jpg" mode="aspectFill" />
+<view class="cloud c1"></view>
+<view class="cloud c2"></view>
 <view class="page">
   <!-- 顶部：连接状态 + 服务地址 -->
   <view class="bar">

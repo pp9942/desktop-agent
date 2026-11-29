@@ -1,6 +1,6 @@
 page {
-  background: #0d0f12;
-  color: #e6e6e6;
+  background: #dceaf5;
+  color: #3d382e;
   font-size: 28rpx;
   height: 100%;
 }
