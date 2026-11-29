@@ -2,10 +2,10 @@
   "pages": ["pages/index/index"],
   "window": {
     "navigationBarTitleText": "Desktop Agent",
-    "navigationBarBackgroundColor": "#0d0f12",
-    "navigationBarTextStyle": "white",
-    "backgroundColor": "#0d0f12",
-    "backgroundTextStyle": "dark"
+    "navigationBarBackgroundColor": "#87b5e0",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#dceaf5",
+    "backgroundTextStyle": "light"
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json"
