@@ -1,6 +1,14 @@
 <image class="bg" src="/assets/bg.jpg" mode="aspectFill" />
 <view class="cloud c1"></view>
 <view class="cloud c2"></view>
+<view class="fly f1"></view>
+<view class="fly f2"></view>
+<view class="fly f3"></view>
+<view class="fly f4"></view>
+<view class="fly f5"></view>
+<view class="fly f6"></view>
+<view class="fly f7"></view>
+<view class="fly f8"></view>
 <view class="page">
   <!-- 顶部：连接状态 + 服务地址 -->
   <view class="bar">

@@ -123,6 +123,6 @@ button{font-family:inherit;cursor:pointer}
 ::-webkit-scrollbar-track{background:transparent}
 /* ===== 萤火虫氛围层 ===== */
 .ambience{position:fixed;inset:0;z-index:1;pointer-events:none}
-.fly{position:fixed;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle,#fff3c4 0%,rgba(255,214,110,.55) 45%,transparent 70%);box-shadow:0 0 12px 5px rgba(255,215,120,.28);transform:scale(var(--s,1));animation:flyUp var(--d,20s) ease-in-out infinite var(--dl,0s),glow 2.4s ease-in-out infinite var(--gl,0s)}
+.fly{position:fixed;width:3px;height:3px;border-radius:50%;background:radial-gradient(circle,#fff3c4 0%,rgba(255,214,110,.5) 45%,transparent 70%);box-shadow:0 0 8px 3px rgba(255,215,120,.22);transform:scale(var(--s,1));animation:flyUp var(--d,20s) ease-in-out infinite var(--dl,0s),glow 2.4s ease-in-out infinite var(--gl,0s)}
 @keyframes flyUp{0%{margin-top:0;margin-left:0}25%{margin-top:-26px;margin-left:18px}50%{margin-top:-52px;margin-left:-14px}75%{margin-top:-78px;margin-left:20px}100%{margin-top:0;margin-left:0}}
 @keyframes glow{0%,100%{opacity:.2;box-shadow:0 0 6px 2px rgba(255,215,120,.12)}50%{opacity:1;box-shadow:0 0 16px 7px rgba(255,222,130,.5)}}
