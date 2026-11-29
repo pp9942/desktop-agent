@@ -23,7 +23,12 @@ button{font-family:inherit;cursor:pointer}
 .danger{color:var(--err);border-color:rgba(194,91,80,.35)}
 .danger:not(:disabled):hover{background:rgba(250,228,222,.7)}
 .danger:disabled{opacity:.4;cursor:default}
-.layout{height:calc(100vh - 56px);display:grid;grid-template-columns:240px minmax(0,1fr) 460px;gap:12px;padding:12px}
+.layout{height:calc(100vh - 56px);display:grid;grid-template-columns:var(--w-left,240px) 12px minmax(0,1fr) 12px var(--w-right,460px);gap:0;padding:12px}
+.resizer{cursor:col-resize;border-radius:6px;background:transparent;transition:background .15s;position:relative}
+.resizer::after{content:"";position:absolute;left:4px;right:4px;top:30%;bottom:30%;border-radius:3px;background:rgba(140,160,100,.18);transition:background .15s}
+.resizer:hover::after,.resizer.dragging::after{background:rgba(95,158,99,.55)}
+body.resizing{cursor:col-resize;user-select:none}
+body.resizing *{cursor:col-resize!important}
 .explorer,.workbench,.chat{min-width:0;display:flex;flex-direction:column;height:100%;border:1px solid rgba(255,255,255,.65);border-radius:16px;background:rgba(255,253,247,.84);backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(80,100,70,.18);overflow:hidden}
 .panel-head{height:42px;flex:0 0 42px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:12px;color:#5e6d4c;border-bottom:1px solid rgba(255,255,255,.55);background:rgba(248,252,240,.5)}
 .icon{background:none;border:none;color:var(--mut);font-size:14px;line-height:1;padding:2px 5px;border-radius:6px}

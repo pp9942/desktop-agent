@@ -614,3 +614,35 @@ if (demo) {
     box.appendChild(f);
   }
 })();
+
+/* ===== 栏宽拖拽（纯展示层，不影响任何业务逻辑） ===== */
+(function () {
+  var layout = document.querySelector(".layout");
+  if (!layout) return;
+  document.querySelectorAll(".resizer").forEach(function (r) {
+    r.addEventListener("mousedown", function (e) {
+      var side = r.dataset.side;
+      var prop = side === "left" ? "--w-left" : "--w-right";
+      var startX = e.clientX;
+      var cs = getComputedStyle(layout);
+      var startW = parseFloat(cs.getPropertyValue(prop)) || (side === "left" ? 240 : 460);
+      function move(ev) {
+        var dx = ev.clientX - startX;
+        if (side === "right") dx = -dx;
+        var w = Math.min(Math.max(startW + dx, 180), 640);
+        layout.style.setProperty(prop, w + "px");
+      }
+      function up() {
+        document.removeEventListener("mousemove", move);
+        document.removeEventListener("mouseup", up);
+        document.body.classList.remove("resizing");
+        r.classList.remove("dragging");
+      }
+      document.body.classList.add("resizing");
+      r.classList.add("dragging");
+      document.addEventListener("mousemove", move);
+      document.addEventListener("mouseup", up);
+      e.preventDefault();
+    });
+  });
+})();
