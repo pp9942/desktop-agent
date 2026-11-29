@@ -53,6 +53,14 @@ def _wait_up(port: int, timeout: float = 25.0) -> None:
     raise TimeoutError(f"backend {port} not up")
 
 
+@pytest.fixture(autouse=True)
+def _restore_workspace_stats():
+    """剧本会真实修改 workspace/stats.py，测完恢复原状，避免污染演示工作区。"""
+    stats = ROOT / "workspace" / "stats.py"
+    original = stats.read_text(encoding="utf-8")
+    yield
+    stats.write_text(original, encoding="utf-8")
+
 @pytest.mark.asyncio
 async def test_kill9_then_resume(tmp_path):
     import websockets
@@ -124,8 +132,8 @@ async def test_kill9_then_resume(tmp_path):
                 if ev["type"] == "done":
                     done = ev
             assert done["reason"] == "finished"  # 从断点继续跑到了终点
-            # mock 剧本共 5 步；恢复轮只跑了剩余步数 = 没有重放已完成的部分
-            assert done["steps"] == 5 - saved_steps
+            # mock 剧本共 7 步；恢复轮只跑了剩余步数 = 没有重放已完成的部分
+            assert done["steps"] == 7 - saved_steps
     finally:
         proc2.kill()
         proc2.wait(timeout=10)

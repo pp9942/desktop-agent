@@ -97,6 +97,7 @@ Page({
               ok: null,
               duration: 0,
               summary: "",
+              mcp: (ev.name || "").indexOf("mcp__") === 0,
               args: typeof ev.args === "object" ? JSON.stringify(ev.args) : String(ev.args || ""),
             },
           ]),

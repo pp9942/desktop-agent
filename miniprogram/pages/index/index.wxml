@@ -22,9 +22,9 @@
     </view>
 
     <!-- 工具卡片 -->
-    <view wx:for="{{tools}}" wx:key="id" class="tool {{item.ok === true ? 'ok' : item.ok === false ? 'fail' : 'run'}}">
+    <view wx:for="{{tools}}" wx:key="id" class="tool {{item.ok === true ? 'ok' : item.ok === false ? 'fail' : 'run'}} {{item.mcp ? 'mcp' : ''}}">
       <view class="tool-head">
-        <text class="tool-name">{{item.name}}</text>
+        <text class="tool-name">{{item.mcp ? 'MCP·' : ''}}{{item.name}}</text>
         <text class="tool-state" wx:if="{{item.ok === null}}">运行中…</text>
         <text class="tool-state" wx:else>{{item.ok ? '成功' : '失败'}} · {{item.duration}}s</text>
       </view>

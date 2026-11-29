@@ -75,6 +75,8 @@
 .tool.run { border-color: #d29922; }
 .tool.ok { border-color: #238636; }
 .tool.fail { border-color: #f85149; background: #f8514914; }
+.tool.mcp { border-color: #2f81f7; background: #2f81f714; }
+.tool.mcp .tool-name { color: #79b8ff; }
 
 .tool-head { display: flex; justify-content: space-between; margin-bottom: 8rpx; }
 .tool-name { color: #e3b341; font-weight: bold; font-size: 24rpx; }

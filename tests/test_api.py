@@ -38,7 +38,7 @@ def test_state_and_files(tmp_path):
         assert client.get("/api/file", params={"path": "../../etc/passwd"}).status_code == 400
 
 
-def test_ws_chat_runs_tools_and_reports_failure(tmp_path):
+def test_ws_chat_runs_tools(tmp_path):
     app = create_app(make_cfg(tmp_path))
     with TestClient(app) as client:
         with client.websocket_connect("/ws") as ws:
@@ -60,8 +60,30 @@ def test_ws_chat_runs_tools_and_reports_failure(tmp_path):
                     break
 
             assert calls[0] == ("read", True)
-            assert calls[1] == ("edit", False)  # 三次匹配，必须报错
-            assert calls[2] == ("edit", True)  # 补上下文之后成功
+            assert calls[1] == ("edit", True)  # 剧本直接用唯一匹配，一次成功
+            assert calls[2] == ("bash", True)
             assert file_changed == ["stats.py"]
 
     assert "return None" in (tmp_path / "stats.py").read_text(encoding="utf-8")
+
+
+def test_edit_uniqueness_guard(tmp_path):
+    """edit 唯一性校验：旧文本多处匹配必须拒绝（抛 ToolError），唯一匹配才执行。"""
+    import pytest
+
+    from agent.tools import ToolError
+
+    (tmp_path / "f.py").write_text(
+        "def a():\n    return 0\n\ndef b():\n    return 0\n\ndef c():\n    return 0\n",
+        encoding="utf-8",
+    )
+    app = create_app(make_cfg(tmp_path))
+    with TestClient(app):
+        edit = app.state.tools["edit"]
+        with pytest.raises(ToolError) as exc:  # 三处匹配，拒绝执行
+            edit.func(path="f.py", old="    return 0", new="    return None")
+        assert "出现了 3 次" in str(exc.value)
+        edit.func(path="f.py", old="def b():\n    return 0", new="def b():\n    return None")  # 唯一命中
+    text = (tmp_path / "f.py").read_text(encoding="utf-8")
+    assert "def b():\n    return None" in text  # 只有 b 被改
+    assert text.count("    return 0") == 2  # a 和 c 未被误伤

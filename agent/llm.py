@@ -182,30 +182,43 @@ class MockClient:
                 "edit",
                 {
                     "path": "stats.py",
-                    "old": "    if not nums:\n        return 0",
-                    "new": "    if not nums:\n        return None",
-                },
-            )
-
-        if step == 2:
-            text = "匹配不唯一 —— 补上函数签名再改一次。"
-            await self._say(on_delta, text)
-            return _call(
-                text,
-                "edit",
-                {
-                    "path": "stats.py",
                     "old": "def mean(nums):\n    if not nums:\n        return 0",
                     "new": "def mean(nums):\n    if not nums:\n        return None",
                 },
             )
 
-        if step == 3:
+        if step == 2:
             text = "跑一遍测试。"
             await self._say(on_delta, text)
             return _call(text, "bash", {"command": "python -m unittest -q", "timeout": 120})
 
-        text = "改好了，只动了 mean 一处：空列表现在返回 None，其余逻辑没碰。测试全绿。"
+        if step == 3:
+            text = "再读一遍改动处，确认上下文没有被误伤。"
+            await self._say(on_delta, text)
+            return _call(text, "read", {"path": "stats.py", "offset": 1, "limit": 30})
+
+        if step == 4:
+            text = "这个坑值得记下来，存到笔记里，下次遇到同类问题可以直接检索。"
+            await self._say(on_delta, text)
+            return _call(
+                text,
+                "mcp__notes__save_note",
+                {
+                    "title": "课堂演示",
+                    "content": "mean 对空列表应返回 None 而不是 0——空列表是「无数据」，"
+                    "不是「平均值为 0」。修复后 unittest 全绿。",
+                },
+            )
+
+        if step == 5:
+            text = "搜一下笔记，确认刚才那条真的存进去了。"
+            await self._say(on_delta, text)
+            return _call(text, "mcp__notes__search_notes", {"query": "mean"})
+
+        text = (
+            "改好了，只动了 mean 一处：空列表现在返回 None，其余逻辑没碰。"
+            "测试全绿，复查无误，要点已存进笔记并能检索到。"
+        )
         await self._say(on_delta, text)
         return {"role": "assistant", "content": text}
 
