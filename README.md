@@ -1,8 +1,54 @@
 # Desktop Agent
 
+![version](https://img.shields.io/badge/version-v1.3-blue) ![python](https://img.shields.io/badge/python-3.11%2B-green) ![tests](https://img.shields.io/badge/tests-40%2B%20passing-brightgreen) ![license](https://img.shields.io/badge/ui-%E4%B8%89%E6%A0%8F%E6%A1%8C%E9%9D%A2-orange)
+
 一个能双击打开的桌面编程智能体：左边文件树，中间代码与 diff，右边对话。
 后端是一个循环（决策 → 动作 → 观察），工具只有四个：`read` / `write` / `edit` / `bash`，
 另外通过 MCP 接一个独立进程的 `notes` server。
+
+## ✨ 核心亮点
+
+- **双击即用** —— PyInstaller 打包，`DesktopAgent.exe` 双击出窗口，不依赖 Python 环境
+- **最小工具面** —— 只给模型 4 个工具：工具越少，模型选错的概率越低；`bash` 一个顶 N 个专用工具
+- **能力可插拔** —— MCP 协议接入外部服务（自带一个手写的笔记 server），核心代码零改动
+- **崩溃续跑** —— 每步落盘，进程被强杀后重启自动从断点继续，不重放已完成步骤
+- **全程可审计** —— 每个工具调用是一张卡片，会话每步落盘，杜绝"凭空汇报"
+- **双前端** —— 桌面窗口与微信小程序共用同一个 WebSocket 后端
+- **40+ 项测试** —— 工具行为、护栏、崩溃续跑端到端全覆盖
+
+## 版本演进
+
+| 版本 | 里程碑 | 核心内容 |
+|------|--------|----------|
+| `v1.0.0` | 桌面版 | agent 循环 + 四工具 + 三栏界面 + 打包 |
+| `v1.1` | 技能系统 | 技能目录常驻、按需注入（披露比 5.91） |
+| `v1.2` | 定制层 | AGENTS.md 双层注入、安全 hook（拦截+替代方案）、只读 reviewer |
+| `v1.3` | 常驻能力 | 每步落盘、崩溃续跑（端到端测试验证）、完成通知 |
+
+## 小组分工
+
+| 成员 | 基础模块（v1.0） | 增量模块（v1.1–v1.3） |
+|------|------------------|----------------------|
+| 魏乐文 | 工具层 `agent/tools.py` | 技能系统 `agent/skills.py`、`skills/` |
+| 庄卓 | MCP `agent/mcp_client.py`、`mcp_servers/` | 定制层 `agent/custom.py`、`hooks.py`、`reviewer.py` |
+| 王馨悦 | 桌面界面 `ui/` | 微信小程序 `miniprogram/` |
+| 凤咏婧 | 打包+持久化 `build.spec`、`SessionStore` | 常驻能力 `agent/loop.py`、`report.py` |
+
+测试、文档、演示准备由全组共同完成。
+
+## 架构一览
+
+```
+┌─────────────┐   WebSocket    ┌──────────────────────────────┐
+│  桌面窗口 ui/ │ ◀──────────▶ │  后端 FastAPI + Agent 循环     │
+│  微信小程序   │   事件流       │  loop → llm → tools → 落盘    │
+└─────────────┘                └──────────────┬───────────────┘
+                                              │ MCP 协议（独立子进程）
+                                    ┌─────────▼─────────┐
+                                    │ notes server      │
+                                    │ 存/搜/列 笔记       │
+                                    └───────────────────┘
+```
 
 ![主界面](docs/screenshots/main.png)
 
